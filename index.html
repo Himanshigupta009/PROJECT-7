@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PROJECT-7</title>
+    <link rel="stylesheet" href="bootstrap.css">
+    <link rel="stylesheet" href="index.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+</head>
+<div class="container-fluid p-0 d-flex flex-column flex-md-row">
+  
+  <nav class="sidebar p-3 d-flex flex-column w-100 flex-shrink-0" style="max-width: 240px;">
+    <div class="d-flex align-items-center mb-4 px-2 text-white">
+      <span class="pulse-dot me-2"></span>
+      <strong class="fs-5">PulseBoard</strong>
+    </div>
+    
+    <ul class="nav nav-pills flex-column mb-auto">
+      <li class="nav-item">
+        <a href="#" class="nav-link active d-flex align-items-center" aria-current="page">
+          <i class="bi bi-speedometer2 me-2"></i> Overview
+        </a>
+      </li>
+      <li>
+        <a href="#" class="nav-link d-flex align-items-center">
+          <i class="bi bi-cpu me-2"></i> Services
+        </a>
+      </li>
+      <li>
+        <a href="#" class="nav-link d-flex align-items-center justify-content-between">
+          <span><i class="bi bi-bell me-2"></i> Alerts</span>
+          <span class="badge bg-danger rounded-pill fs-7 px-2">3</span>
+        </a>
+      </li>
+      <li>
+        <a href="#" class="nav-link d-flex align-items-center">
+          <i class="bi bi-file-earmark-text me-2"></i> Logs
+        </a>
+      </li>
+      <li>
+        <a href="#" class="nav-link d-flex align-items-center">
+          <i class="bi bi-gear me-2"></i> Settings
+        </a>
+      </li>
+    </ul>
+    
+    <hr class="text-secondary">
+    <div class="form-check form-switch text-secondary px-4">
+      <input class="form-check-input" type="checkbox" id="themeToggle">
+      <label class="form-check-label small" for="themeToggle">Dark Mode</label>
+    </div>
+  </nav>
+
+  <main class="flex-grow-1 p-4">
+    
+    <div class="d-flex flex-wrap justify-content-between align-items-center mb-4 gap-3">
+      <div>
+        <h1 class="h3 fw-bold mb-1">Infrastructure Overview</h1>
+        <p class="text-muted small mb-0">
+          Region <span class="badge bg-light text-dark border">ap-south-1</span> &bull; 12 hosts &bull; 
+          <span id="refreshStatus">auto-refresh active (5s)</span>
+        </p>
+      </div>
+      <div>
+        <button class="btn btn-primary d-flex align-items-center gap-2 px-3" id="refreshBtn">
+          <span class="spinner-border spinner-border-sm d-none" id="btnSpinner" role="status"></span>
+          <i class="bi bi-arrow-clockwise" id="btnIcon"></i>
+          <span id="btnText">Refresh</span>
+        </button>
+      </div>
+    </div>
+
+    <div id="dashboardContent">
+      
+      <div class="row g-3 mb-4">
+        <div class="col-12 col-sm-6 col-xl-3">
+          <div class="card border-0 shadow-sm p-3 h-100">
+            <span class="text-uppercase text-muted fw-bold style" style="font-size: 0.75rem;">CPU Load</span>
+            <div class="h2 fw-bold my-1 metric-value">72%</div>
+            <div class="progress my-2" style="height: 6px;">
+              <div class="progress-bar bg-warning metric-progress" style="width: 72%"></div>
+            </div>
+            <span class="text-muted small">avg across 12 cores</span>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-xl-3">
+          <div class="card border-0 shadow-sm p-3 h-100">
+            <span class="text-uppercase text-muted fw-bold" style="font-size: 0.75rem;">Memory</span>
+            <div class="h2 fw-bold my-1 metric-value">58%</div>
+            <div class="progress my-2" style="height: 6px;">
+              <div class="progress-bar bg-success metric-progress" style="width: 58%"></div>
+            </div>
+            <span class="text-muted small">37.1 / 64 GB used</span>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-xl-3">
+          <div class="card border-0 shadow-sm p-3 h-100">
+            <span class="text-uppercase text-muted fw-bold" style="font-size: 0.75rem;">Disk I/O</span>
+            <div class="h2 fw-bold my-1 metric-value">88%</div>
+            <div class="progress my-2" style="height: 6px;">
+              <div class="progress-bar bg-danger metric-progress" style="width: 88%"></div>
+            </div>
+            <span class="text-muted small text-danger fw-semibold">nearing capacity</span>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-xl-3">
+          <div class="card border-0 shadow-sm p-3 h-100">
+            <span class="text-uppercase text-muted fw-bold" style="font-size: 0.75rem;">Network</span>
+            <div class="h2 fw-bold my-1 metric-value">34%</div>
+            <div class="progress my-2" style="height: 6px;">
+              <div class="progress-bar bg-success metric-progress" style="width: 34%"></div>
+            </div>
+            <span class="text-muted small">412 Mbps inbound</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="row g-4">
+        <div class="col-12 col-lg-7">
+          <div class="card border-0 shadow-sm h-100">
+            <div class="card-header bg-transparent border-0 d-flex justify-content-between align-items-center pt-3 px-3">
+              <h5 class="fw-bold mb-0">Services</h5>
+              <span class="text-muted small fw-medium">6 monitored</span>
+            </div>
+            <div class="card-body p-0 pb-2">
+              <div class="table-responsive">
+                <table class="table table-borderless align-middle mb-0">
+                  <tbody id="servicesList">
+                    <tr class="clickable-row" onclick="openServiceModal('api-gateway', 'web-01', '42 ms', 'Operational')">
+                      <td class="ps-3"><i class="bi bi-circle-fill text-success me-2" style="font-size:0.7rem;"></i><strong>api-gateway</strong> <span class="text-muted small ms-1">web-01</span></td>
+                      <td class="text-end text-muted small">42 ms</td>
+                      <td class="text-end pe-3" style="width: 120px;"><span class="badge bg-success-subtle text-success w-100">Operational</span></td>
+                    </tr>
+                    <tr class="clickable-row" onclick="openServiceModal('auth-service', 'web-02', '61 ms', 'Operational')">
+                      <td class="ps-3"><i class="bi bi-circle-fill text-success me-2" style="font-size:0.7rem;"></i><strong>auth-service</strong> <span class="text-muted small ms-1">web-02</span></td>
+                      <td class="text-end text-muted small">61 ms</td>
+                      <td class="text-end pe-3"><span class="badge bg-success-subtle text-success w-100">Operational</span></td>
+                    </tr>
+                    <tr class="clickable-row" onclick="openServiceModal('payments', 'pay-01', '310 ms', 'Degraded')">
+                      <td class="ps-3"><i class="bi bi-circle-fill text-warning me-2" style="font-size:0.7rem;"></i><strong>payments</strong> <span class="text-muted small ms-1">pay-01</span></td>
+                      <td class="text-end text-muted small">310 ms</td>
+                      <td class="text-end pe-3"><span class="badge bg-warning-subtle text-warning w-100">Degraded</span></td>
+                    </tr>
+                    <tr class="clickable-row" onclick="openServiceModal('db-primary', 'db-01', 'timeout', 'Down')">
+                      <td class="ps-3"><i class="bi bi-circle-fill text-danger me-2" style="font-size:0.7rem;"></i><strong>db-primary</strong> <span class="text-muted small ms-1">db-01</span></td>
+                      <td class="text-end text-muted small">timeout</td>
+                      <td class="text-end pe-3"><span class="badge bg-danger-subtle text-danger w-100">Down</span></td>
+                    </tr>
+                    <tr class="clickable-row" onclick="openServiceModal('search', 'srch-01', '88 ms', 'Operational')">
+                      <td class="ps-3"><i class="bi bi-circle-fill text-success me-2" style="font-size:0.7rem;"></i><strong>search</strong> <span class="text-muted small ms-1">srch-01</span></td>
+                      <td class="text-end text-muted small">88 ms</td>
+                      <td class="text-end pe-3"><span class="badge bg-success-subtle text-success w-100">Operational</span></td>
+                    </tr>
+                    <tr class="clickable-row" onclick="openServiceModal('cdn-edge', 'edge-09', '19 ms', 'Operational')">
+                      <td class="ps-3"><i class="bi bi-circle-fill text-success me-2" style="font-size:0.7rem;"></i><strong>cdn-edge</strong> <span class="text-muted small ms-1">edge-09</span></td>
+                      <td class="text-end text-muted small">19 ms</td>
+                      <td class="text-end pe-3"><span class="badge bg-success-subtle text-success w-100">Operational</span></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-12 col-lg-5">
+          <div class="card border-0 shadow-sm h-100">
+            <div class="card-header bg-transparent border-0 pt-3 px-3">
+              <h5 class="fw-bold mb-0">Recent Alerts</h5>
+            </div>
+            <div class="card-body d-flex flex-column gap-3">
+              <div class="border-bottom pb-2">
+                <div class="d-flex align-items-center gap-2 mb-1">
+                  <span class="badge bg-danger rounded-1 text-uppercase font-monospace" style="font-size:0.65rem;">Crit</span>
+                  <span class="small fw-semibold">Disk I/O above 85% on <span class="text-danger">db-primary</span></span>
+                </div>
+                <div class="text-muted small ps-4">2 min ago</div>
+              </div>
+              <div class="border-bottom pb-2">
+                <div class="d-flex align-items-center gap-2 mb-1">
+                  <span class="badge bg-warning text-dark rounded-1 text-uppercase font-monospace" style="font-size:0.65rem;">Warn</span>
+                  <span class="small fw-semibold">CPU spike on <strong>web-03</strong></span>
+                </div>
+                <div class="text-muted small ps-4">14 min ago</div>
+              </div>
+              <div>
+                <div class="d-flex align-items-center gap-2 mb-1">
+                  <span class="badge bg-secondary rounded-1 text-uppercase font-monospace" style="font-size:0.65rem;">Info</span>
+                  <span class="small fw-semibold text-muted">Auto-scaling added 1 node</span>
+                </div>
+                <div class="text-muted small ps-5">38 min ago</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </main>
+</div>
+
+<div class="modal fade" id="serviceModal" tabindex="-1" aria-labelledby="serviceModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title fw-bold" id="serviceModalLabel">Service Inspector</h5>
+        <button type="button" class="btn-close" data-bs-shadow="none" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+        <div class="list-group list-group-flush">
+          <div class="list-group-item d-flex justify-content-between">
+            <span class="text-muted">Service Name:</span>
+            <strong id="modalName">-</strong>
+          </div>
+          <div class="list-group-item d-flex justify-content-between">
+            <span class="text-muted">Host Node:</span>
+            <code id="modalHost">-</code>
+          </div>
+          <div class="list-group-item d-flex justify-content-between">
+            <span class="text-muted">Response Time:</span>
+            <span id="modalResponse">-</span>
+          </div>
+          <div class="list-group-item d-flex justify-content-between align-items-center">
+            <span class="text-muted">Status:</span>
+            <span class="badge" id="modalStatus">-</span>
+          </div>
+          <div class="list-group-item d-flex justify-content-between">
+            <span class="text-muted">Last Handshake:</span>
+            <small class="text-muted" id="modalTimestamp">-</small>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary btn-sm" data-bs-dismiss="modal">Close</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+  // Dark Mode Theme Handler
+  const themeToggle = document.getElementById('themeToggle');
+  themeToggle.addEventListener('change', () => {
+    const theme = themeToggle.checked ? 'dark' : 'light';
+    document.documentElement.setAttribute('data-bs-theme', theme);
+  });
+
+  // Modal Populator
+  const modalInstance = new bootstrap.Modal(document.getElementById('serviceModal'));
+  function openServiceModal(name, host, response, status) {
+    document.getElementById('modalName').textContent = name;
+    document.getElementById('modalHost').textContent = host;
+    document.getElementById('modalResponse').textContent = response;
+    
+    const statusBadge = document.getElementById('modalStatus');
+    statusBadge.textContent = status;
+    statusBadge.className = 'badge ';
+    
+    if(status === 'Operational') statusBadge.classList.add('bg-success');
+    else if(status === 'Degraded') statusBadge.classList.add('bg-warning', 'text-dark');
+    else statusBadge.classList.add('bg-danger');
+
+    document.getElementById('modalTimestamp').textContent = new Date().toLocaleTimeString();
+    modalInstance.show();
+  }
+
+  // Refresh Skeleton Loader Simulation
+  const refreshBtn = document.getElementById('refreshBtn');
+  const btnSpinner = document.getElementById('btnSpinner');
+  const btnIcon = document.getElementById('btnIcon');
+  const btnText = document.getElementById('btnText');
+  const dashboardContent = document.getElementById('dashboardContent');
+  const normalDashboardHTML = dashboardContent.innerHTML;
+
+  function triggerRefreshSimulation() {
+    btnSpinner.classList.remove('d-none');
+    btnIcon.classList.add('d-none');
+    btnText.textContent = "Loading...";
+    refreshBtn.disabled = true;
+
+    const metrics = document.querySelectorAll('.metric-value');
+    metrics.forEach(el => el.innerHTML = '<span class="placeholder col-6 bg-secondary"></span>');
+    
+    const elementsToFuzz = document.querySelectorAll('.metric-progress, #servicesList, .card-body .border-bottom, .card-body > div:last-child');
+    elementsToFuzz.forEach(el => el.classList.add('placeholder-glow', 'opacity-50'));
+
+    setTimeout(() => {
+      dashboardContent.innerHTML = normalDashboardHTML;
+      btnSpinner.classList.add('d-none');
+      btnIcon.classList.remove('d-none');
+      btnText.textContent = "Refresh";
+      refreshBtn.disabled = false;
+    }, 1000);
+  }
+
+  refreshBtn.addEventListener('click', triggerRefreshSimulation);
+  setInterval(triggerRefreshSimulation, 5000); // Auto-refresh loops every 5s
+</script>
+</body>
+</html>
+</body>
+</html>
